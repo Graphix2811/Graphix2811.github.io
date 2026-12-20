@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zockerguide</title>
+<meta name="claude:search" content="Eine deutsche Gaming-Website mit Tipps und Guides für Roblox, Valorant, Fortnite und Counter-Strike 2. Man liest Einsteiger-Schritte, Profi-Tipps, empfohlene Einstellungen und Tierlisten für jedes Spiel. Kräftiges Blau mit orange-roter Akzentfarbe und einer illustrierten Gaming-Setup-Grafik oben. Ähnlich wie ein Gaming-Blog oder Tipps-Portal.">
+<meta name="description" content="Zockerguide: Einsteiger-Guides, Tipps, Einstellungen und Tierlisten für Roblox, Valorant, Fortnite und Counter-Strike 2. Auf Deutsch, kurz und verständlich.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1030);--ink:light-dark(#14162e,#eef0ff);--soft:light-dark(#555a78,#aab0d6);
+--panel:light-dark(#f1f3ff,#171b45);--line:light-dark(#dde1f5,#2a3070);
+--blue:#2438ff;--deep:#151f9e;--acc:#ff5a36;--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Russo One",Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4.5vw,42px)}h3{font-size:21px;line-height:1.2}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.scroll{overflow-x:auto}
+
+/* Kopfzeile */
+header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;border-bottom:1px solid #ffffff22}
+header .wrap{display:flex;align-items:center;gap:20px;padding-block:10px}
+.logo{font-family:"Russo One",sans-serif;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:8px;flex:none}
+.logo b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--acc);font-weight:400}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:#ffffff26;outline:none}
+
+/* Hero */
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:18px;color:#dfe3ff}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--acc);color:#fff}
+.btn.ghost{background:transparent;border:2px solid #ffffff88}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{order:-1}}
+
+/* Spielauswahl */
+.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.game{display:block;text-decoration:none;border-radius:16px;padding:18px;color:#fff;min-height:150px;position:relative;overflow:hidden}
+.game h3{font-size:22px;margin-bottom:4px}
+.game span{font-size:14.5px;opacity:.9}
+.game svg{position:absolute;right:-10px;bottom:-12px;width:96px;opacity:.35}
+.g-rb{background:#e0262d}.g-va{background:#d6334a}.g-fn{background:#1c8cff}.g-cs{background:#d98b1c}
+
+/* Spiel-Abschnitte */
+.game-sec{border-top:1px solid var(--line)}
+.tag{display:inline-block;font-weight:700;font-size:14px;padding:4px 10px;border-radius:99px;color:#fff;margin-bottom:12px}
+.lead{font-size:18px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:26px}
+@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 16px 52px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:"Russo One",sans-serif;background:var(--c,var(--blue));color:#fff}
+.steps b{display:block}
+.box{background:var(--panel);border-radius:16px;padding:20px}
+.tips{margin:0;padding-left:20px}.tips li{margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+
+/* Tierliste */
+.tier{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0;border-radius:12px;overflow:hidden;margin-bottom:6px;background:var(--panel)}
+.tier>b{display:grid;place-items:center;font-family:"Russo One",sans-serif;font-size:22px;color:#14162e}
+.tier>div{display:flex;flex-wrap:wrap;gap:6px;padding:10px}
+.tier span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:15px}
+.tS{background:var(--sun)}.tA{background:#ffa53d}.tB{background:#8fd3ff}.tC{background:#c9cbe0}
+
+/* Geld-Flächen (Platzhalter) */
+.ad{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--soft);font-size:14px;margin-top:28px}
+.deal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border-radius:14px;padding:16px 20px;margin-top:28px}
+.deal p{margin:0}
+.deal .btn{background:var(--ink);color:var(--bg)}
+
+/* Sicherheit + Support */
+.safe{background:var(--acc);color:#fff}
+.safe .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:800px){.safe .grid{grid-template-columns:minmax(0,1fr)}}
+.safe h3{font-size:20px}
+.kofi{background:var(--deep);color:#fff;text-align:center}
+.kofi p{margin-inline:auto;color:#dfe3ff}
+.kofi .btn{background:var(--sun);color:#14162e}
+footer{background:#0a0c24;color:#b9bedf;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer a{color:#fff}
+footer p{margin:0 0 6px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap band" style="padding-block:8px">
+    <a class="logo" href="#start"><b>Z</b>Zockerguide</a>
+    <nav aria-label="Spiele">
+      <a href="#roblox">Roblox</a>
+      <a href="#valorant">Valorant</a>
+      <a href="#fortnite">Fortnite</a>
+      <a href="#cs2">CS2</a>
+      <a href="#sicher">Sicher zocken</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero band" id="start">
+  <div class="wrap">
+    <div>
+      <h1>Besser zocken in Roblox, Valorant, Fortnite und CS2</h1>
+      <p>Kurze Guides auf Deutsch: wie du anfängst, welche Einstellungen helfen und was wirklich etwas bringt. Ohne Gelaber, direkt zum Ausprobieren.</p>
+      <div class="btns">
+        <a class="btn" href="#valorant">Guides ansehen</a>
+        <a class="btn ghost" href="#sicher">Sicher zocken</a>
+      </div>
+    </div>
+    <svg viewBox="0 0 520 380" role="img" aria-label="Gaming-Setup mit Monitor, Fadenkreuz, Tastatur, Maus und Headset">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset="1" stop-color="#ffd23f"/></linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".18"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+      </defs>
+      <!-- Tisch -->
+      <path d="M0 300 H520 V380 H0Z" fill="#151f9e"/>
+      <path d="M0 300 H520 V310 H0Z" fill="#3a4cff"/>
+      <ellipse cx="260" cy="306" rx="150" ry="10" fill="#0d1468" opacity=".6"/>
+      <!-- Monitor -->
+      <rect x="240" y="250" width="40" height="52" fill="#1b1f3a"/>
+      <path d="M200 300 Q260 288 320 300Z" fill="#1b1f3a"/>
+      <rect x="70" y="40" width="380" height="220" rx="14" fill="#14162e"/>
+      <rect x="84" y="54" width="352" height="192" rx="6" fill="url(#sky)"/>
+      <!-- Spielszene im Monitor -->
+      <circle cx="350" cy="110" r="26" fill="#fff4c2"/>
+      <path d="M84 190 Q150 140 210 175 T330 160 T436 170 V246 H84Z" fill="#ff5a36"/>
+      <path d="M84 215 Q170 185 250 210 T436 200 V246 H84Z" fill="#c23a1e"/>
+      <rect x="150" y="150" width="34" height="50" fill="#7a2614"/><rect x="156" y="158" width="8" height="10" fill="#ffd23f"/>
+      <rect x="300" y="140" width="46" height="66" fill="#7a2614"/><rect x="310" y="150" width="10" height="12" fill="#ffd23f"/><rect x="326" y="150" width="10" height="12" fill="#ffd23f"/>
+      <!-- Fadenkreuz -->
+      <g stroke="#ffffff" stroke-width="4" stroke-linecap="round">
+        <path d="M260 128 V140 M260 156 V168 M240 148 H252 M268 148 H280"/>
+      </g>
+      <circle cx="260" cy="148" r="2.5" fill="#fff"/>
+      <!-- HUD -->
+      <rect x="96" y="66" width="86" height="22" rx="5" fill="#14162e" opacity=".55"/>
+      <rect x="102" y="73" width="56" height="8" rx="3" fill="#7dff9b"/>
+      <rect x="370" y="216" width="56" height="22" rx="5" fill="#14162e" opacity=".55"/>
+      <text x="398" y="232" fill="#fff" font-family="Russo One, sans-serif" font-size="14" text-anchor="middle">25/25</text>
+      <rect x="84" y="54" width="352" height="192" rx="6" fill="url(#glass)"/>
+      <!-- Headset -->
+      <path d="M22 250 Q22 196 62 196 Q102 196 102 250" fill="none" stroke="#14162e" stroke-width="10" stroke-linecap="round"/>
+      <rect x="10" y="240" width="26" height="46" rx="10" fill="#ff5a36"/><rect x="88" y="240" width="26" height="46" rx="10" fill="#ff5a36"/>
+      <rect x="10" y="240" width="10" height="46" rx="5" fill="#c23a1e"/>
+      <!-- Tastatur -->
+      <path d="M130 316 L380 316 L392 348 L118 348Z" fill="#1b1f3a"/>
+      <g fill="#3a4170">
+        <rect x="140" y="321" width="232" height="6" rx="2"/><rect x="136" y="330" width="240" height="6" rx="2"/><rect x="132" y="339" width="248" height="6" rx="2"/>
+      </g>
+      <rect x="176" y="330" width="14" height="6" rx="2" fill="#ffd23f"/><rect x="162" y="339" width="14" height="6" rx="2" fill="#ffd23f"/><rect x="190" y="339" width="14" height="6" rx="2" fill="#ffd23f"/><rect x="176" y="339" width="14" height="6" rx="2" fill="#ffd23f"/>
+      <!-- Maus -->
+      <ellipse cx="440" cy="344" rx="40" ry="8" fill="#0d1468" opacity=".6"/>
+      <path d="M428 300 Q448 296 456 316 L458 334 Q446 344 430 338 L424 318Z" fill="#eef0ff"/>
+      <path d="M440 300 L442 318" stroke="#9aa1d6" stroke-width="2"/>
+      <path d="M424 318 L430 338 Q438 341 446 340 L440 318Z" fill="#c9cbe0"/>
+    </svg>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Wähle dein Spiel</h2>
+    <div class="games">
+      <a class="game g-rb" href="#roblox"><h3>Roblox</h3><span>Erste Schritte, gute Spiele finden, Account schützen</span>
+        <svg viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="64" rx="6" transform="rotate(15 50 50)" fill="#fff"/></svg></a>
+      <a class="game g-va" href="#valorant"><h3>Valorant</h3><span>Zielen, Agenten, Fadenkreuz</span>
+        <svg viewBox="0 0 100 100"><path d="M50 10V36M50 64V90M10 50H36M64 50H90" stroke="#fff" stroke-width="10"/></svg></a>
+      <a class="game g-fn" href="#fortnite"><h3>Fortnite</h3><span>Landen, Looten, Bauen oder Zero Build</span>
+        <svg viewBox="0 0 100 100"><path d="M10 90 L50 20 L90 90Z" fill="#fff"/></svg></a>
+      <a class="game g-cs" href="#cs2"><h3>Counter-Strike 2</h3><span>Wirtschaft, Waffen, Smokes</span>
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="none" stroke="#fff" stroke-width="10"/><circle cx="50" cy="50" r="8" fill="#fff"/></svg></a>
+    </div>
+    <div class="ad">Werbefläche (hier kommt später Werbung hin, z. B. Google AdSense)</div>
+  </div>
+</section>
+
+<!-- ROBLOX -->
+<section class="band game-sec" id="roblox" style="--c:#e0262d">
+  <div class="wrap">
+    <span class="tag g-rb">Roblox</span>
+    <h2>Roblox: so startest du richtig</h2>
+    <p class="lead">Roblox ist nicht ein Spiel, sondern Millionen. Der Trick ist, gute Spiele zu finden und deinen Account sicher zu halten.</p>
+    <div class="cols">
+      <div>
+        <h3>Einsteiger-Guide</h3>
+        <ol class="steps">
+          <li><b>Account sicher machen</b>Gleich am Anfang die Zwei-Schritt-Bestätigung (2FA) in den Einstellungen einschalten und eine E-Mail hinterlegen.</li>
+          <li><b>Mit einfachen Spielen anfangen</b>Obbys (Hindernis-Parcours) und Tycoons sind leicht zu verstehen und zeigen dir die Steuerung.</li>
+          <li><b>Auf Bewertung und Spielerzahl achten</b>Viele aktive Spieler und viele Daumen hoch heißt meistens: das Spiel ist gepflegt und macht Spaß.</li>
+          <li><b>Steuerung lernen</b>Mit Shift-Lock (in den Einstellungen) bleibt die Kamera hinter dir. Das hilft bei Sprüngen enorm.</li>
+          <li><b>Freunde einladen</b>Viele Roblox-Spiele machen im Team doppelt so viel Spaß. Füge nur Leute hinzu, die du wirklich kennst.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box">
+          <h3>Top-Tipps</h3>
+          <ul class="tips">
+            <li>In Obbys: lieber langsam und sicher springen als schnell und ständig neu starten.</li>
+            <li>Ruckelt es? Grafikqualität in den Einstellungen von „Automatisch“ auf „Manuell“ stellen und runterdrehen.</li>
+            <li>Viele Spiele haben Codes für Gratis-Belohnungen. Die stehen meist in der Spielbeschreibung oder auf dem offiziellen Discord des Spiels.</li>
+            <li>Kauf Robux nur offiziell in Roblox oder als Guthabenkarte aus dem Laden.</li>
+          </ul>
+        </div>
+        <h3 style="margin-top:26px">Tierliste: Spiel-Arten für Anfänger</h3>
+        <div class="tier"><b class="tS">S</b><div><span>Obby</span><span>Tycoon</span></div></div>
+        <div class="tier"><b class="tA">A</b><div><span>Simulator</span><span>Rollenspiel</span><span>Versteckspiele</span></div></div>
+        <div class="tier"><b class="tB">B</b><div><span>Horror</span><span>Tower Defense</span></div></div>
+        <div class="tier"><b class="tC">C</b><div><span>Shooter</span><span>Kampfspiele mit Ranglisten</span></div></div>
+        <p class="note">Eigene Einschätzung: wie leicht der Einstieg ist, nicht wie gut die Spiele sind.</p>
+      </div>
+    </div>
+    <div class="deal"><p><b>Robux günstiger holen?</b> Hier vergleichen wir offizielle Roblox-Guthabenkarten.</p><a class="btn" href="#" rel="sponsored nofollow">Angebote ansehen</a></div>
+  </div>
+</section>
+
+<!-- VALORANT -->
+<section class="band game-sec" id="valorant" style="--c:#d6334a">
+  <div class="wrap">
+    <span class="tag g-va">Valorant</span>
+    <h2>Valorant: treffen, bevor du getroffen wirst</h2>
+    <p class="lead">In Valorant gewinnt nicht, wer am meisten rennt, sondern wer ruhig steht, gut zielt und mit dem Team redet.</p>
+    <div class="cols">
+      <div>
+        <h3>Einsteiger-Guide</h3>
+        <ol class="steps">
+          <li><b>Stehen beim Schießen</b>Wer beim Schießen läuft, trifft fast nichts. Erst anhalten, dann schießen. Das ist der wichtigste Tipp überhaupt.</li>
+          <li><b>Fadenkreuz auf Kopfhöhe</b>Halte dein Fadenkreuz immer dort, wo der Kopf eines Gegners auftauchen würde. Dann musst du kaum noch zielen.</li>
+          <li><b>Jeden Tag kurz aufwärmen</b>10 Minuten im Schießstand oder Deathmatch, bevor du gewertete Spiele startest.</li>
+          <li><b>Einen leichten Agenten lernen</b>Bleib erstmal bei 1 bis 2 Agenten aus der Tierliste unten, statt jedes Spiel einen neuen zu nehmen.</li>
+          <li><b>Ansagen machen</b>Kurz und klar: „Zwei auf B, einer low.“ Das hilft deinem Team mehr als jeder Kill.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box">
+          <h3>Gute Start-Einstellungen</h3>
+          <table>
+            <tr><th>Einstellung</th><th>Startwert</th></tr>
+            <tr><td>Maus-DPI</td><td>800</td></tr>
+            <tr><td>Empfindlichkeit</td><td>0,3 bis 0,5 (bei 800 DPI)</td></tr>
+            <tr><td>Fadenkreuz</td><td>Klein, ohne Bewegungsfehler, helle Farbe (Cyan oder Grün)</td></tr>
+            <tr><td>Gegner-Hervorhebung</td><td>Gelb oder Lila</td></tr>
+            <tr><td>Grafik</td><td>Niedrig, dafür mehr FPS</td></tr>
+            <tr><td>NVIDIA Reflex</td><td>An (wenn verfügbar)</td></tr>
+          </table>
+          <p class="note">Startwerte zum Ausprobieren. Wenn du mit dem ganzen Arm zielst, darf es auch niedriger sein.</p>
+        </div>
+        <h3 style="margin-top:26px">Tierliste: leichte Agenten für Anfänger</h3>
+        <div class="tier"><b class="tS">S</b><div><span>Sage</span><span>Brimstone</span><span>Reyna</span></div></div>
+        <div class="tier"><b class="tA">A</b><div><span>Phoenix</span><span>Killjoy</span><span>Skye</span></div></div>
+        <div class="tier"><b class="tB">B</b><div><span>Omen</span><span>Sova</span><span>Cypher</span></div></div>
+        <div class="tier"><b class="tC">C</b><div><span>Jett</span><span>Neon</span><span>Viper</span></div></div>
+        <p class="note">Eigene Einschätzung, wie leicht ein Agent zu lernen ist. Schwer heißt nicht schlecht.</p>
+      </div>
+    </div>
+    <div class="deal"><p><b>Valorant Points günstiger?</b> Offizielle Guthabenkarten im Preisvergleich.</p><a class="btn" href="#" rel="sponsored nofollow">Angebote ansehen</a></div>
+    <div class="ad">Werbefläche</div>
+  </div>
+</section>
+
+<!-- FORTNITE -->
+<section class="band game-sec" id="fortnite" style="--c:#1c8cff">
+  <div class="wrap">
+    <span class="tag g-fn">Fortnite</span>
+    <h2>Fortnite: öfter in die Top 10</h2>
+    <p class="lead">Die Waffen ändern sich jede Season, die Grundlagen nicht. Wer gut landet, ruhig loot und klug rotiert, überlebt länger.</p>
+    <div class="cols">
+      <div>
+        <h3>Einsteiger-Guide</h3>
+        <ol class="steps">
+          <li><b>Ruhig landen</b>Lande am Anfang etwas abseits der großen Orte. So findest du Waffen, bevor dich jemand findet.</li>
+          <li><b>Immer Heilung mitnehmen</b>Mindestens einen Platz im Inventar für Schild oder Heilung freihalten.</li>
+          <li><b>Früh zur Zone</b>Lieber zu früh im Kreis sein als zu spät. Wer im Sturm hängt, verliert fast immer.</li>
+          <li><b>Zero Build zum Lernen</b>Ohne Bauen kannst du dich voll aufs Zielen und Bewegen konzentrieren. Bauen kannst du später lernen.</li>
+          <li><b>Kreativ-Maps zum Üben</b>Es gibt viele Übungs-Maps für Zielen und Bauen. Such im Spiel nach „Aim Training“ oder „Edit Course“.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box">
+          <h3>Gute Start-Einstellungen</h3>
+          <table>
+            <tr><th>Einstellung</th><th>Startwert</th></tr>
+            <tr><td>Rendermodus (PC)</td><td>Leistung, für viel mehr FPS</td></tr>
+            <tr><td>Maus-DPI</td><td>800</td></tr>
+            <tr><td>Empfindlichkeit X/Y</td><td>6 bis 8 %</td></tr>
+            <tr><td>Bauen-Turbo</td><td>An</td></tr>
+            <tr><td>Bewegung visualisieren (Geräusche)</td><td>An, zeigt Schritte und Schüsse</td></tr>
+            <tr><td>Controller</td><td>Fortgeschrittene Steuerung, Totzone klein</td></tr>
+          </table>
+          <p class="note">Startwerte zum Ausprobieren, nicht in Stein gemeißelt.</p>
+        </div>
+        <h3 style="margin-top:26px">Tierliste: was Anfänger zuerst üben sollten</h3>
+        <div class="tier"><b class="tS">S</b><div><span>Zone-Rotation</span><span>Heilen in Deckung</span></div></div>
+        <div class="tier"><b class="tA">A</b><div><span>Zielen auf Kopfhöhe</span><span>Gutes Landen</span></div></div>
+        <div class="tier"><b class="tB">B</b><div><span>Wand + Rampe bauen</span><span>Sounds hören</span></div></div>
+        <div class="tier"><b class="tC">C</b><div><span>Schnelles Editieren</span><span>Profi-Bau-Kombos</span></div></div>
+        <p class="note">Oben steht, was dir am schnellsten mehr Siege bringt.</p>
+      </div>
+    </div>
+    <div class="deal"><p><b>V-Bucks günstiger?</b> Offizielle Fortnite-Guthabenkarten im Vergleich.</p><a class="btn" href="#" rel="sponsored nofollow">Angebote ansehen</a></div>
+  </div>
+</section>
+
+<!-- CS2 -->
+<section class="band game-sec" id="cs2" style="--c:#d98b1c">
+  <div class="wrap">
+    <span class="tag g-cs">Counter-Strike 2</span>
+    <h2>CS2: Geld, Waffen und Geduld</h2>
+    <p class="lead">Counter-Strike belohnt Geduld. Wer die Wirtschaft versteht und mit dem Team kauft, gewinnt mehr Runden als der beste Einzelspieler.</p>
+    <div class="cols">
+      <div>
+        <h3>Einsteiger-Guide</h3>
+        <ol class="steps">
+          <li><b>Kontrolliert schießen</b>Erst stehen bleiben, dann kurze Feuerstöße von 2 bis 3 Schuss. Dauerfeuer streut zu stark.</li>
+          <li><b>Mit dem Team kaufen</b>Entweder alle kaufen gute Waffen oder alle sparen („Eco“). Halb und halb verliert meistens.</li>
+          <li><b>Eine Map richtig lernen</b>Fang mit Dust II oder Mirage an und lerne die Namen der Ecken. Dann verstehst du die Ansagen.</li>
+          <li><b>Zwei Smokes pro Map lernen</b>Schon zwei gute Rauchgranaten pro Seite machen dich zu einem wertvollen Teamspieler.</li>
+          <li><b>Workshop-Maps zum Üben</b>Im Steam Workshop gibt es kostenlose Aim-Maps und Maps, die dir Granaten zeigen.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box">
+          <h3>Gute Start-Einstellungen</h3>
+          <table>
+            <tr><th>Einstellung</th><th>Startwert</th></tr>
+            <tr><td>Maus-DPI</td><td>400 oder 800</td></tr>
+            <tr><td>Empfindlichkeit</td><td>1,0 bis 1,5 (bei 800 DPI)</td></tr>
+            <tr><td>Auflösung</td><td>Normal oder 4:3, je nachdem was dir besser gefällt</td></tr>
+            <tr><td>Fadenkreuz</td><td>Statisch, klein, gut sichtbar</td></tr>
+            <tr><td>Grafik</td><td>Schatten mittel, Rest niedrig für FPS</td></tr>
+          </table>
+          <p class="note">Startwerte zum Ausprobieren. Viele Profis spielen eher niedrig.</p>
+        </div>
+        <h3 style="margin-top:26px">Tierliste: Waffen für Anfänger</h3>
+        <div class="tier"><b class="tS">S</b><div><span>AK-47</span><span>M4A1-S</span><span>M4A4</span></div></div>
+        <div class="tier"><b class="tA">A</b><div><span>Galil AR</span><span>FAMAS</span><span>MP9</span><span>MAC-10</span></div></div>
+        <div class="tier"><b class="tB">B</b><div><span>Desert Eagle</span><span>AWP</span><span>UMP-45</span></div></div>
+        <div class="tier"><b class="tC">C</b><div><span>Shotguns</span><span>Maschinengewehre</span></div></div>
+        <p class="note">Eigene Einschätzung für Anfänger. Die AWP ist stark, aber schwer zu meistern.</p>
+      </div>
+    </div>
+    <div class="deal"><p><b>Steam-Guthaben günstiger?</b> Offizielle Steam-Karten im Preisvergleich.</p><a class="btn" href="#" rel="sponsored nofollow">Angebote ansehen</a></div>
+    <div class="ad">Werbefläche</div>
+  </div>
+</section>
+
+<!-- SICHERHEIT -->
+<section class="band safe" id="sicher">
+  <div class="wrap">
+    <h2>Sicher zocken: die 3 wichtigsten Regeln</h2>
+    <div class="grid">
+      <div><h3>Gratis-Robux und Gratis-V-Bucks gibt es nicht</h3><p>Seiten und Videos, die das versprechen, wollen fast immer dein Passwort. Ignorieren und melden.</p></div>
+      <div><h3>Passwort bleibt geheim</h3><p>Auch nicht für Freunde, „Mods“ oder Leute, die dir Items versprechen. Schalte überall 2FA ein.</p></div>
+      <div><h3>Finger weg von Glücksspiel</h3><p>Seiten mit Skin-Wetten, Case-Battles oder Casino sind riskant, oft illegal und für unter 18 verboten.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- UNTERSTUETZEN -->
+<section class="band kofi">
+  <div class="wrap">
+    <h2>Gefällt dir der Zockerguide?</h2>
+    <p>Die Seite ist kostenlos. Wenn sie dir geholfen hat, kannst du mir freiwillig einen kleinen Betrag spendieren.</p>
+    <div class="btns" style="justify-content:center"><a class="btn" href="#">Unterstütze mich auf Ko-fi</a></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <p><b style="color:#fff">Zockerguide</b>, Tipps für Roblox, Valorant, Fortnite und CS2.</p>
+      <p>Kein offizielles Angebot von Roblox, Riot Games, Epic Games oder Valve. Alle Markennamen gehören ihren Besitzern.</p>
+      <p>Mit „Angebote ansehen“ markierte Links können Partnerlinks sein: Kaufst du darüber, bekomme ich eine kleine Provision, für dich wird es nicht teurer.</p>
+    </div>
+    <div>
+      <p><a href="#">Impressum</a></p>
+      <p><a href="#">Datenschutz</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
